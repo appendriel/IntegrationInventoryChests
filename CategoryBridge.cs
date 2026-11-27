@@ -54,12 +54,12 @@ internal sealed class CategoryBridge : IConvenientChestAPI
         return !this.GetNearbyChests().Any(other => !ReferenceEquals(other, chest) && HoldsSameItem(other, item) && HasRoomFor(other, item));
     }
 
-    private static bool HoldsSameItem(Chest chest, Item item)
+    internal static bool HoldsSameItem(Chest chest, Item item)
     {
         return chest.Items.Any(stored => stored is not null && stored.QualifiedItemId == item.QualifiedItemId);
     }
 
-    private static bool HasRoomFor(Chest chest, Item item)
+    internal static bool HasRoomFor(Chest chest, Item item)
     {
         if (chest.Items.CountItemStacks() < chest.GetActualCapacity())
             return true;
@@ -88,7 +88,7 @@ internal sealed class CategoryBridge : IConvenientChestAPI
         return this.nearbyChests;
     }
 
-    private bool CategoryAccepts(Chest chest, Item item)
+    internal bool CategoryAccepts(Chest chest, Item item)
     {
         try
         {

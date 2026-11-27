@@ -24,6 +24,13 @@ public class ModEntry : Mod
         // so it loads later and its handlers run after; SaveLoaded re-applies as a safety net.
         helper.Events.GameLoop.GameLaunched += (_, _) => this.Apply(logResult: true);
         helper.Events.GameLoop.SaveLoaded += (_, _) => this.Apply(logResult: false);
+
+        // Stash only the item held on the cursor when it is dropped on the Quick Stack button.
+        if (!helper.ModRegistry.IsLoaded(ForkChestsModId))
+        {
+            this.bridge = new CategoryBridge(this.Monitor);
+            new HeldItemStash(helper, this.Monitor, this.bridge).Register();
+        }
     }
 
     private void Apply(bool logResult)

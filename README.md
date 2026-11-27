@@ -25,6 +25,14 @@ Inventory's usual animation of the item flying into that chest.
    2. Otherwise, **a nearby chest whose categories accept the item**.
 4. Items that match nothing stay in your inventory. Favorited items are never moved (Convenient Inventory rule).
 
+### Stash a single item
+To stash only one item and keep everything else:
+1. In the inventory, pick the item up: left-click takes the whole stack, right-click takes one, <kbd>Shift</kbd> + right-click
+   takes half.
+2. Click the Quick Stack button with the item on the cursor, or drag the item and let go on the button.
+3. Only that item goes to the chests, in the same order as above and with the same animation. If no chest takes it, it stays
+   on the cursor.
+
 Inside an open chest, Convenient Inventory's in-menu quick stack uses the categories of that chest.
 
 The <kbd>Q</kbd> key belongs to Convenient Chests, not to this mod. It has no animation and does not use the order above.
