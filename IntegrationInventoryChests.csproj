@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>1.1.0</Version>
+    <AssemblyName>IntegrationInventoryChests</AssemblyName>
+    <RootNamespace>IntegrationInventoryChests</RootNamespace>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableModDeploy>true</EnableModDeploy>
+    <EnableModZip>true</EnableModZip>
+    <ModZipPath>$(MSBuildProjectDirectory)\releases</ModZipPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.4.0" />
+  </ItemGroup>
+
+  <!-- Convenient Inventory is referenced only to implement its public integration interface; it is not copied. -->
+  <ItemGroup>
+    <Reference Include="ConvenientInventory" HintPath="$(GamePath)\Mods\ConvenientInventory\ConvenientInventory.dll" Private="false" />
+  </ItemGroup>
+</Project>

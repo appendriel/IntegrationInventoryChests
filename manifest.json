@@ -1,0 +1,14 @@
+{
+    "Name": "Integration Inventory Chests",
+    "Author": "appendriel",
+    "Version": "%ProjectVersion%",
+    "Description": "Makes the Quick Stack button of Convenient Inventory also send items to nearby chests by the categories you set in Convenient Chests.",
+    "UniqueID": "appendriel.IntegrationInventoryChests",
+    "EntryDll": "IntegrationInventoryChests.dll",
+    "MinimumApiVersion": "4.1.10",
+    "Dependencies": [
+        { "UniqueID": "gaussfire.ConvenientInventory", "MinimumVersion": "1.6.1" },
+        { "UniqueID": "aEnigma.ConvenientChests", "MinimumVersion": "1.6.0" }
+    ],
+    "UpdateKeys": []
+}
