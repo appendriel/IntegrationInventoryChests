@@ -56,6 +56,10 @@ internal sealed class CategoryBridge : IConvenientChestAPI
 
     internal static bool HoldsSameItem(Chest chest, Item item)
     {
+        // Only stackable items (crops, resources...). Tools, weapons and rings are never moved just because
+        // the chest already has one like them.
+        if (item.maximumStackSize() <= 1)
+            return false;
         return chest.Items.Any(stored => stored is not null && stored.QualifiedItemId == item.QualifiedItemId);
     }
 

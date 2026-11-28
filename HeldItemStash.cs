@@ -49,11 +49,18 @@ internal sealed class HeldItemStash
         if (held is null || !ConvenientInventory.ModEntry.Config.QuickStack.IsEnabled)
             return;
 
-        int x = Game1.getMouseX();
-        int y = Game1.getMouseY();
+        // Menus use UI coordinates. Input events run outside UI mode, where getMouseX() would divide by the
+        // map zoom instead of the UI scale (they differ with Zoom Level), so ask for UI coordinates explicitly.
+        int x = Game1.getMouseX(ui_scale: true);
+        int y = Game1.getMouseY(ui_scale: true);
         ClickableTextureComponent? quickStackButton = this.GetQuickStackButton();
-        if (quickStackButton is null || !quickStackButton.containsPoint(x, y))
+        if (quickStackButton is null)
             return;
+        if (!quickStackButton.containsPoint(x, y))
+        {
+            this.monitor.Log($"Held {held.Name}: mouse {x},{y} is not on the Quick Stack button {quickStackButton.bounds}.");
+            return;
+        }
 
         // Keep the game and Convenient Inventory from also handling this click (that would stash the whole inventory).
         this.helper.Input.Suppress(SButton.MouseLeft);
